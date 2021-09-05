@@ -1,0 +1,9 @@
+{
+    "name": "rick21/braintech",
+    "description": "simple blog platform",
+    "type": "project",
+    "require": {
+        "php": ">=7.2",
+        "ext-sqlite3": "*"
+    }
+}
