@@ -2,7 +2,12 @@
 require_once "../lib/db.php";
 require_once "../lib/helpers.php";
 
-$posts = getPosts();
+$page = (int)($_GET['page'] ?? 1);
+$perPage = 6;
+$offset = ($page - 1) * $perPage;
+$totalPosts = countPosts();
+$totalPages = max(1, ceil($totalPosts / $perPage));
+$posts = getPosts($perPage, $offset);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,6 +43,18 @@ $posts = getPosts();
                 <a href="read.php?slug=<?php echo e($post['slug']); ?>">read more</a>
             </article>
         <?php endforeach; ?>
+
+        <?php if($totalPages > 1): ?>
+            <div class="pagination">
+                <?php if($page > 1): ?>
+                    <a href="?page=<?php echo $page - 1; ?>">previous</a>
+                <?php endif; ?>
+                <span>page <?php echo $page; ?> of <?php echo $totalPages; ?></span>
+                <?php if($page < $totalPages): ?>
+                    <a href="?page=<?php echo $page + 1; ?>">next</a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </main>
 
     <footer class="site-footer">

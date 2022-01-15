@@ -169,3 +169,21 @@ form button, .btn {
     padding: 20px 0;
     margin-top: 50px;
 }
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.pagination a {
+    background: #111;
+    color: #fff;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background: #333;
+}

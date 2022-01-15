@@ -28,6 +28,11 @@ function getPosts($limit = 10, $offset = 0){
     return $posts;
 }
 
+function countPosts(){
+    $db = getDB();
+    return $db->querySingle("SELECT COUNT(*) FROM posts");
+}
+
 function getPostBySlug($slug){
     $db = getDB();
     $stmt = $db->prepare("SELECT * FROM posts WHERE slug = :slug");
