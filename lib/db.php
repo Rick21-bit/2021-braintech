@@ -33,6 +33,31 @@ function countPosts(){
     return $db->querySingle("SELECT COUNT(*) FROM posts");
 }
 
+function getCategories(){
+    $db = getDB();
+    $res = $db->query("SELECT DISTINCT category FROM posts");
+    $categories = [];
+    while($row = $res->fetchArray(SQLITE3_ASSOC)){
+        $categories[] = $row['category'];
+    }
+    return $categories;
+}
+
+function getPostsByCategory($category, $limit = 10, $offset = 0){
+    $db = getDB();
+    $stmt = $db->prepare("SELECT * FROM posts WHERE category = :category ORDER BY created_at DESC LIMIT :limit OFFSET :offset");
+    $stmt->bindValue(':category', $category, SQLITE3_TEXT);
+    $stmt->bindValue(':limit', $limit, SQLITE3_INTEGER);
+    $stmt->bindValue(':offset', $offset, SQLITE3_INTEGER);
+    $res = $stmt->execute();
+
+    $posts = [];
+    while($row = $res->fetchArray(SQLITE3_ASSOC)){
+        $posts[] = $row;
+    }
+    return $posts;
+}
+
 function getPostBySlug($slug){
     $db = getDB();
     $stmt = $db->prepare("SELECT * FROM posts WHERE slug = :slug");
