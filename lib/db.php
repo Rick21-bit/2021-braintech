@@ -68,6 +68,11 @@ function getPostBySlug($slug){
 
 function savePost($title, $slug, $content, $author, $category){
     $db = getDB();
+
+    $title = trim(strip_tags($title));
+    $slug = trim(strip_tags($slug));
+    $category = trim(strip_tags($category));
+
     $stmt = $db->prepare("INSERT INTO posts (title, slug, content, author, category) VALUES (:title, :slug, :content, :author, :category)");
     $stmt->bindValue(':title', $title, SQLITE3_TEXT);
     $stmt->bindValue(':slug', $slug, SQLITE3_TEXT);
