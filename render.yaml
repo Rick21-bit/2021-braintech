@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: braintech-2021
+    env: docker
+    repo: https://github.com/Rick21-bit/2021-braintech.git
+    branch: main
+    envVars:
+      - key: OPENAI_API_KEY
+        value: your_openai_key_here
